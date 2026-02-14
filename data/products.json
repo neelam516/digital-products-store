@@ -1,0 +1,61 @@
+{
+  "products": [
+    {
+      "id": "wp-001",
+      "name": "Mountain Sunset Wallpaper Pack",
+      "category": "wallpapers",
+      "price": 4.99,
+      "description": "10 stunning mountain sunset wallpapers for desktop and mobile",
+      "images": [
+        "images/wallpapers/mountain-1.jpg"
+      ],
+      "fileSize": "25 MB",
+      "format": "JPG",
+      "resolution": "4K",
+      "downloadUrl": "downloads/sample.zip"
+    },
+    {
+      "id": "ip-001",
+      "name": "Minimal Social Media Icons",
+      "category": "icons",
+      "price": 2.99,
+      "description": "50 clean social media icons in SVG, PNG, and Figma formats",
+      "images": [
+        "images/icons/social-preview.jpg"
+      ],
+      "fileSize": "8 MB",
+      "format": "SVG, PNG, Figma",
+      "iconsCount": 50,
+      "downloadUrl": "downloads/sample.zip"
+    },
+    {
+      "id": "nt-001", 
+      "name": "Freelancer All-in-One Notion Template",
+      "category": "notion-templates",
+      "price": 5.99,
+      "description": "Complete workspace for freelancers: projects, invoices, clients, and goals",
+      "images": [
+        "images/notion-templates/freelancer-preview.jpg"
+      ],
+      "fileSize": "N/A",
+      "format": "Notion Template",
+      "includes": "Project tracker, invoice log, client database, goal setting",
+      "downloadUrl": "downloads/sample.zip"
+    },
+    {
+      "id": "lr-001",
+      "name": "Dark & Moody Lightroom Presets",
+      "category": "lightroom-presets",
+      "price": 3.99,
+      "description": "10 presets for dramatic, moody photography (mobile & desktop)",
+      "images": [
+        "images/presets/dark-moody-after.jpg"
+      ],
+      "fileSize": "2 MB",
+      "format": "DNG + XMP",
+      "presetsCount": 10,
+      "compatibility": "Lightroom Mobile & Desktop",
+      "downloadUrl": "downloads/sample.zip"
+    }
+  ]
+}

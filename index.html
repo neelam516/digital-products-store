@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigitalStore - Premium Digital Products</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">✨ DigitalStore</div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Premium Digital Products</h1>
+            <p>Wallpapers • Icons • Notion Templates • Lightroom Presets</p>
+            <a href="products.html" class="cta-button">Browse Collection</a>
+        </section>
+
+        <section class="categories">
+            <a href="products.html?category=wallpapers" class="category-card">
+                <div class="category-icon">🖼️</div>
+                <h3>Wallpapers</h3>
+                <p>4K & HD wallpapers for desktop and mobile</p>
+            </a>
+            <a href="products.html?category=icons" class="category-card">
+                <div class="category-icon">🎨</div>
+                <h3>Icon Packs</h3>
+                <p>SVG, PNG, and Figma icon sets</p>
+            </a>
+            <a href="products.html?category=notion-templates" class="category-card">
+                <div class="category-icon">📝</div>
+                <h3>Notion Templates</h3>
+                <p>Boost productivity with premium templates</p>
+            </a>
+            <a href="products.html?category=lightroom-presets" class="category-card">
+                <div class="category-icon">📸</div>
+                <h3>Lightroom Presets</h3>
+                <p>Professional presets for mobile & desktop</p>
+            </a>
+        </section>
+
+        <section class="featured">
+            <div class="section-header">
+                <h2>Featured Products</h2>
+                <a href="products.html" class="view-all">View All →</a>
+            </div>
+            <div class="products-grid" id="featured-products">
+                <!-- Featured products loaded via JS -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>DigitalStore</h4>
+                <p>Premium digital products for creatives and professionals.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="products.html">All Products</a>
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h4>Categories</h4>
+                <a href="products.html?category=wallpapers">Wallpapers</a>
+                <a href="products.html?category=icons">Icons</a>
+                <a href="products.html?category=notion-templates">Notion Templates</a>
+                <a href="products.html?category=lightroom-presets">Lightroom Presets</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 DigitalStore. All rights reserved. For portfolio purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

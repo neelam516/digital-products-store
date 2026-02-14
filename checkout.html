@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - DigitalStore</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">✨ DigitalStore</div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Checkout</h1>
+        
+        <div class="checkout-form">
+            <div class="form-section">
+                <h2>Shipping Information</h2>
+                <form id="checkout-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required placeholder="John Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required placeholder="john@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" required placeholder="123 Main St">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="zip">Zip Code</label>
+                            <input type="text" id="zip" required>
+                        </div>
+                    </div>
+                    
+                    <h2 style="margin-top: 2rem;">Payment Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="card">Card Number</label>
+                        <input type="text" id="card" placeholder="4242 4242 4242 4242" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiry">Expiry Date</label>
+                            <input type="text" id="expiry" placeholder="MM/YY" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="123" required>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="order-summary" id="order-summary">
+                <h2>Order Summary</h2>
+                <div id="summary-items"></div>
+                <div class="summary-row" style="margin-top: 1rem;">
+                    <span>Subtotal:</span>
+                    <span id="summary-subtotal">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax (10%):</span>
+                    <span id="summary-tax">$0.00</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="summary-total">$0.00</span>
+                </div>
+                
+                <button class="place-order-btn" onclick="placeOrder()">Place Order</button>
+                <p style="text-align: center; margin-top: 1rem; color: var(--gray); font-size: 0.875rem;">
+                    Demo only - no actual payment will be processed
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>DigitalStore</h4>
+                <p>Premium digital products for creatives and professionals.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="products.html">All Products</a>
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 DigitalStore. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/cart.js"></script>
+    <script>
+        function loadOrderSummary() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            fetch('data/products.json')
+                .then(response => response.json())
+                .then(data => {
+                    let subtotal = 0;
+                    let itemsHTML = '';
+                    
+                    cart.forEach(item => {
+                        const product = data.products.find(p => p.id === item.id);
+                        if (product) {
+                            const itemTotal = product.price * item.quantity;
+                            subtotal += itemTotal;
+                            itemsHTML += `
+                                <div class="summary-item">
+                                    <span>${product.name} x${item.quantity}</span>
+                                    <span>$${itemTotal.toFixed(2)}</span>
+                                </div>
+                            `;
+                        }
+                    });
+                    
+                    const tax = subtotal * 0.1;
+                    const total = subtotal + tax;
+                    
+                    document.getElementById('summary-items').innerHTML = itemsHTML;
+                    document.getElementById('summary-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+                    document.getElementById('summary-tax').textContent = `$${tax.toFixed(2)}`;
+                    document.getElementById('summary-total').textContent = `$${total.toFixed(2)}`;
+                });
+        }
+        
+        function placeOrder() {
+            alert('Thank you for your order! This is a demo site - no actual order was placed.');
+            localStorage.removeItem('cart');
+            window.location.href = 'index.html';
+        }
+        
+        document.addEventListener('DOMContentLoaded', loadOrderSummary);
+    </script>
+</body>
+</html>
